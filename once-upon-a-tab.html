@@ -1,0 +1,1855 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#30214f">
+  <title>Once Upon a Tab — Reading companion</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap');
+
+    :root {
+      --bg: #f6f4ec;
+      --paper: #fffdf7;
+      --ink: #223b32;
+      --muted: #69756b;
+      --line: #dedfd3;
+      --green: #173f34;
+      --gold: #d8b775;
+      --serif: Georgia, 'Times New Roman', serif;
+      --sans: 'DM Sans', Arial, sans-serif
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 14px
+    }
+
+    button,
+    input,
+    textarea {
+      font: inherit
+    }
+
+    button,
+    a {
+      -webkit-tap-highlight-color: transparent
+    }
+
+    button {
+      cursor: pointer;
+      color: inherit
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible {
+      outline: 3px solid #b58d43;
+      outline-offset: 3px
+    }
+
+    a {
+      color: inherit
+    }
+
+    svg {
+      display: block;
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0
+    }
+
+    .app {
+      display: flex;
+      min-height: 100vh
+    }
+
+    .sidebar {
+      width: 238px;
+      flex-shrink: 0;
+      background: #eeeee2;
+      border-right: 1px solid var(--line);
+      padding: 32px 18px 22px;
+      display: flex;
+      flex-direction: column;
+      position: sticky;
+      top: 0;
+      height: 100vh
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      margin: 0 8px 52px;
+      font: 700 36px/1 var(--serif);
+      letter-spacing: -2px
+    }
+
+    .brandmark {
+      width: 43px;
+      height: 43px;
+      border-radius: 14px;
+      background: var(--green);
+      color: #f5dc9c;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 3px 7px #163e3420
+    }
+
+    .brandmark svg {
+      width: 27px;
+      height: 27px
+    }
+
+    .brand small {
+      display: block;
+      font: 700 8px/1.3 var(--sans);
+      letter-spacing: 1.8px;
+      margin-top: 5px;
+      color: #667467
+    }
+
+    .nav-label {
+      font-size: 10px;
+      letter-spacing: 1.7px;
+      font-weight: 700;
+      color: #758071;
+      padding: 0 14px;
+      margin-bottom: 14px
+    }
+
+    .nav-label.second {
+      margin-top: 34px
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      width: 100%;
+      border: 0;
+      background: transparent;
+      border-radius: 10px;
+      padding: 13px 14px;
+      text-align: left;
+      font-weight: 600;
+      color: #59695d;
+      margin: 3px 0;
+      transition: background .2s, transform .2s
+    }
+
+    .nav i {
+      display: block
+    }
+
+    .nav svg {
+      width: 19px;
+      height: 19px
+    }
+
+    .nav:hover {
+      background: #e1e5d7;
+      transform: translateX(2px)
+    }
+
+    .nav.active {
+      background: #d8e2d1;
+      color: #214a36;
+      box-shadow: inset 3px 0 #43694a
+    }
+
+    .nav b {
+      margin-left: auto;
+      font-size: 11px;
+      background: #dce0d3;
+      border-radius: 20px;
+      padding: 3px 8px
+    }
+
+    .sidebar-bottom {
+      margin-top: auto;
+      border: 1px solid #d6d9c8;
+      border-radius: 16px;
+      padding: 17px 15px;
+      background: linear-gradient(145deg, #e5e8d8, #f4f0dd)
+    }
+
+    .mini-ornament {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #d7dfc8;
+      display: grid;
+      place-items: center;
+      margin-bottom: 10px;
+      color: #526b48
+    }
+
+    .sidebar-bottom strong {
+      font: 700 17px var(--serif)
+    }
+
+    .sidebar-bottom p {
+      font-size: 12px;
+      line-height: 1.55;
+      color: var(--muted);
+      margin: 6px 0 0
+    }
+
+    .shell {
+      min-width: 0;
+      flex: 1
+    }
+
+    header {
+      height: 72px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 40px;
+      background: #f9f7f0
+    }
+
+    .crumb,
+    .header-right,
+    .status {
+      display: flex;
+      align-items: center;
+      gap: 12px
+    }
+
+    .crumb {
+      color: #778075;
+      font-size: 13px
+    }
+
+    .crumb strong {
+      color: var(--ink);
+      font-weight: 600
+    }
+
+    .slash {
+      color: #b4b9aa
+    }
+
+    .status {
+      font-size: 12px;
+      font-weight: 600;
+      color: #596a5e;
+      gap: 7px
+    }
+
+    .status i {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #6e9868;
+      box-shadow: 0 0 0 3px #dce8d8
+    }
+
+    .avatar {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      background: #dce3d2;
+      border: 1px solid #c7d1bd;
+      border-radius: 50%;
+      font: 700 17px var(--serif)
+    }
+
+    .menu {
+      display: none
+    }
+
+    main {
+      padding: 32px 40px 48px;
+      max-width: 1550px;
+      margin: auto
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border-radius: 22px;
+      min-height: 300px;
+      background: radial-gradient(ellipse at 78% 40%, #365f48 0%, #204636 40%, #173b30 78%);
+      color: #fff8e7;
+      display: flex;
+      align-items: center;
+      border: 1px solid #36533d;
+      box-shadow: 0 7px 19px #263b2419
+    }
+
+    .hero:before {
+      content: '';
+      position: absolute;
+      inset: 9px;
+      border: 1px solid #cbb57642;
+      border-radius: 15px;
+      pointer-events: none
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 1;
+      padding: 34px 36px;
+      max-width: 59%
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 10px;
+      font-weight: 700;
+      color: #e1c58a
+    }
+
+    .eyebrow:before {
+      content: '';
+      width: 22px;
+      height: 1px;
+      background: currentColor
+    }
+
+    .hero h1 {
+      font: 400 clamp(34px, 4.2vw, 65px)/1.06 var(--serif);
+      letter-spacing: -2.6px;
+      margin: 15px 0 12px
+    }
+
+    .hero h1 em {
+      color: #e5c484;
+      font-weight: 400
+    }
+
+    .hero p {
+      color: #d5dfcf;
+      line-height: 1.55;
+      font-size: 15px;
+      max-width: 440px;
+      margin: 0 0 20px
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 11px 16px;
+      font-weight: 700;
+      font-size: 13px;
+      transition: transform .2s, background .2s
+    }
+
+    .btn:hover {
+      transform: translateY(-2px)
+    }
+
+    .btn svg {
+      width: 17px;
+      height: 17px
+    }
+
+    .primary {
+      background: var(--green);
+      color: white
+    }
+
+    .gold {
+      background: #e4c78b;
+      color: #233d2d
+    }
+
+    .ghost {
+      background: #ffffff0a;
+      border-color: #b8c8a866;
+      color: #f4e5bd
+    }
+
+    .outline {
+      background: var(--paper);
+      border-color: var(--line)
+    }
+
+    .hero-art {
+      position: absolute;
+      width: 43%;
+      height: 100%;
+      right: 1%;
+      top: 0;
+      display: grid;
+      place-items: center;
+      pointer-events: none
+    }
+
+    .hero-art svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      animation: float 7s ease-in-out infinite
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      margin: 30px 0 15px;
+      gap: 10px
+    }
+
+    .section-head h2,
+    .page-title {
+      font: 400 29px/1.2 var(--serif);
+      letter-spacing: -.8px;
+      margin: 0
+    }
+
+    .section-head p,
+    .sub {
+      margin: 5px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5
+    }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px
+    }
+
+    .panel {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 3px 9px #223b3207
+    }
+
+    .quick {
+      position: relative;
+      overflow: hidden;
+      min-height: 163px
+    }
+
+    .quick-top {
+      display: flex;
+      align-items: center;
+      gap: 12px
+    }
+
+    .tile-icon {
+      display: grid;
+      place-items: center;
+      width: 41px;
+      height: 41px;
+      border-radius: 12px;
+      background: #e3eadb;
+      color: #375c41
+    }
+
+    .tile-icon.chat-icon {
+      background: #eee3c9;
+      color: #876328
+    }
+
+    .tile-icon svg {
+      width: 22px;
+      height: 22px
+    }
+
+    .quick h3,
+    .panel h3 {
+      font: 400 22px var(--serif);
+      margin: 0;
+      letter-spacing: -.4px
+    }
+
+    .quick p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+      margin: 11px 0 13px;
+      max-width: 420px
+    }
+
+    .text-btn {
+      background: none;
+      border: 0;
+      padding: 0;
+      color: #365b3d;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px
+    }
+
+    .text-btn svg {
+      width: 16px;
+      height: 16px
+    }
+
+    .text-btn:hover {
+      text-decoration: underline
+    }
+
+    .shelf {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px
+    }
+
+    .book-card {
+      padding: 12px;
+      display: flex;
+      gap: 13px;
+      align-items: center;
+      min-width: 0;
+      text-align: left;
+      width: 100%;
+      transition: transform .2s, box-shadow .2s
+    }
+
+    .book-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 18px #233c3014
+    }
+
+    .cover {
+      width: 76px;
+      height: 108px;
+      flex-shrink: 0;
+      border-radius: 4px 7px 7px 4px;
+      overflow: hidden;
+      box-shadow: 2px 4px 7px #28382935;
+      background: #d7d9c4
+    }
+
+    .cover svg {
+      width: 100%;
+      height: 100%
+    }
+
+    .book-info {
+      min-width: 0
+    }
+
+    .book-info h3 {
+      font: 700 17px/1.2 var(--serif);
+      margin: 0 0 5px;
+      overflow-wrap: anywhere
+    }
+
+    .author {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.35
+    }
+
+    .tag {
+      display: inline-block;
+      margin-top: 9px;
+      border: 1px solid #d2dbc8;
+      color: #426044;
+      background: #edf2e7;
+      border-radius: 30px;
+      padding: 4px 8px;
+      font-size: 10px;
+      font-weight: 700
+    }
+
+    .page {
+      max-width: 1050px;
+      margin: auto
+    }
+
+    .page-title {
+      font-size: 38px
+    }
+
+    .page-intro {
+      margin-bottom: 22px
+    }
+
+    .field {
+      display: flex;
+      gap: 9px;
+      margin: 13px 0
+    }
+
+    .field input,
+    .composer input,
+    .field textarea {
+      min-width: 0;
+      flex: 1;
+      border: 1px solid #d5dacf;
+      background: #fffefa;
+      border-radius: 10px;
+      padding: 12px;
+      color: var(--ink)
+    }
+
+    .field input {
+      width: 100%
+    }
+
+    .scan-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px
+    }
+
+    .scan-box {
+      border: 1px dashed #abbca7;
+      border-radius: 15px;
+      min-height: 205px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      background: #eef2e7;
+      padding: 18px
+    }
+
+    .scan-frame {
+      width: 82px;
+      height: 62px;
+      border: 2px solid #72906d;
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      position: relative;
+      margin: 0 auto 12px
+    }
+
+    .scan-frame:after {
+      content: '';
+      position: absolute;
+      height: 2px;
+      background: #6c9562;
+      left: 5px;
+      right: 5px;
+      animation: scan 2.5s ease-in-out infinite
+    }
+
+    .scan-frame svg {
+      width: 30px;
+      height: 30px
+    }
+
+    .hint {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.55
+    }
+
+    .results {
+      margin-top: 18px;
+      display: grid;
+      gap: 10px
+    }
+
+    .result {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-align: left;
+      width: 100%
+    }
+
+    .result .cover {
+      width: 52px;
+      height: 74px
+    }
+
+    .result .book-info {
+      flex: 1
+    }
+
+    .chat-panel {
+      padding: 0;
+      overflow: hidden
+    }
+
+    .chat-head {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      gap: 12px
+    }
+
+    .messages {
+      height: min(50vh, 430px);
+      min-height: 230px;
+      overflow: auto;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px
+    }
+
+    .bubble {
+      max-width: 85%;
+      padding: 12px 15px;
+      border-radius: 14px;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      background: #e8eddf;
+      align-self: flex-start
+    }
+
+    .bubble.user {
+      background: var(--green);
+      color: white;
+      align-self: flex-end
+    }
+
+    .suggestions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 0 20px 15px
+    }
+
+    .chip {
+      background: var(--paper);
+      border: 1px solid #cdd7c7;
+      border-radius: 20px;
+      padding: 7px 11px;
+      font-size: 12px
+    }
+
+    .composer {
+      display: flex;
+      gap: 8px;
+      padding: 14px;
+      border-top: 1px solid var(--line)
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: #14291f80;
+      display: grid;
+      place-items: center;
+      z-index: 5;
+      padding: 16px;
+      backdrop-filter: blur(3px)
+    }
+
+    .hidden {
+      display: none !important
+    }
+
+    .dialog {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 24px;
+      width: min(550px, 100%);
+      max-height: 90vh;
+      overflow: auto;
+      box-shadow: 0 15px 60px #10251c50
+    }
+
+    .dialog-top {
+      display: flex;
+      gap: 18px;
+      align-items: center
+    }
+
+    .dialog-top .cover {
+      width: 90px;
+      height: 130px
+    }
+
+    .dialog h2 {
+      font: 400 28px var(--serif);
+      margin: 0 0 5px
+    }
+
+    .close {
+      float: right;
+      background: none;
+      border: 0;
+      padding: 4px
+    }
+
+    .detail-block {
+      border-top: 1px solid var(--line);
+      margin-top: 18px;
+      padding-top: 14px;
+      line-height: 1.55
+    }
+
+    .detail-block h3 {
+      margin: 0 0 6px;
+      font: 700 18px var(--serif)
+    }
+
+    .source {
+      color: #426746;
+      text-decoration: underline
+    }
+
+    .empty {
+      padding: 24px;
+      color: var(--muted);
+      text-align: center
+    }
+
+    .video {
+      width: 100%;
+      max-height: 250px;
+      border-radius: 12px;
+      background: #203a2c;
+      margin: 10px 0
+    }
+
+    .footer-note {
+      margin-top: 24px;
+      color: #7a8275;
+      font-size: 11px
+    }
+
+    #toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--green);
+      color: white;
+      border-radius: 10px;
+      padding: 12px 16px;
+      z-index: 10;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .2s
+    }
+
+    #toast.show {
+      opacity: 1
+    }
+
+    @keyframes float {
+      50% {
+        transform: translateY(-5px)
+      }
+    }
+
+    @keyframes scan {
+
+      0%,
+      100% {
+        top: 12%
+      }
+
+      50% {
+        top: 85%
+      }
+    }
+
+    @keyframes enter {
+      from {
+        opacity: 0;
+        transform: translateY(8px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    main>section,
+    main>.page {
+      animation: enter .35s ease both
+    }
+
+    @media(min-width:1500px) {
+      .hero {
+        min-height: 350px
+      }
+    }
+
+    @media(max-width:1100px) {
+      .sidebar {
+        width: 195px;
+        padding-left: 12px;
+        padding-right: 12px
+      }
+
+      main {
+        padding: 26px
+      }
+
+      header {
+        padding: 0 26px
+      }
+
+      .hero-copy {
+        padding: 28px;
+        max-width: 62%
+      }
+
+      .hero-art {
+        width: 39%
+      }
+
+      .shelf {
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+      }
+    }
+
+    @media(max-width:760px) {
+      .sidebar {
+        position: fixed;
+        z-index: 4;
+        left: 0;
+        top: 60px;
+        height: calc(100vh - 60px);
+        width: 230px;
+        transform: translateX(-105%);
+        transition: transform .2s;
+        box-shadow: 4px 0 15px #20332620
+      }
+
+      .sidebar.open {
+        transform: translateX(0)
+      }
+
+      .sidebar .brand {
+        margin-bottom: 25px
+      }
+
+      .menu {
+        display: grid;
+        place-items: center;
+        border: 0;
+        background: transparent;
+        padding: 6px
+      }
+
+      .shell header {
+        height: 60px;
+        gap: 8px;
+        padding: 0 15px
+      }
+
+      .crumb {
+        margin-right: auto
+      }
+
+      .status {
+        display: none
+      }
+
+      main {
+        padding: 18px 15px
+      }
+
+      .hero {
+        min-height: 280px
+      }
+
+      .hero-copy {
+        max-width: 70%;
+        padding: 22px
+      }
+
+      .hero h1 {
+        font-size: 36px;
+        letter-spacing: -1.5px
+      }
+
+      .hero p {
+        font-size: 13px
+      }
+
+      .hero-art {
+        width: 34%;
+        right: 0;
+        opacity: .75
+      }
+
+      .quick-grid,
+      .scan-layout {
+        grid-template-columns: 1fr
+      }
+
+      .shelf {
+        grid-template-columns: 1fr 1fr
+      }
+
+      .book-card {
+        gap: 8px;
+        padding: 9px
+      }
+
+      .cover {
+        width: 52px;
+        height: 75px
+      }
+
+      .book-info h3 {
+        font-size: 15px
+      }
+
+      .section-head h2 {
+        font-size: 25px
+      }
+    }
+
+    @media(max-width:480px) {
+      .hero-copy {
+        max-width: 82%
+      }
+
+      .hero-art {
+        opacity: .28;
+        width: 46%
+      }
+
+      .shelf {
+        grid-template-columns: 1fr
+      }
+
+      .hero h1 {
+        font-size: 34px
+      }
+
+      .header-right .avatar {
+        width: 30px;
+        height: 30px
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+
+      *,
+      *:before,
+      *:after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important
+      }
+    }
+
+    .description {
+      white-space: pre-line;
+      overflow-wrap: anywhere
+    }
+
+    .detail-block .source {
+      margin-right: 10px;
+      display: inline-flex;
+      margin-top: 7px
+    }
+
+    :root {
+      --bg: #f4effb;
+      --paper: #fffaff;
+      --ink: #302447;
+      --muted: #675c78;
+      --line: #ddd0eb;
+      --green: #56348a;
+      --gold: #f5c66e
+    }
+
+    body {
+      background: radial-gradient(ellipse at 95% 5%, #ddf6ec 0, transparent 33%), radial-gradient(ellipse at 12% 70%, #ead9fc 0, transparent 38%), var(--bg)
+    }
+
+    .sidebar {
+      background: linear-gradient(165deg, #382451, #503477 65%, #244e59);
+      border-color: #674f86;
+      color: #f5eaff
+    }
+
+    .brand,
+    .brand small,
+    .nav-label,
+    .nav,
+    .sidebar-bottom p {
+      color: #f5eaff
+    }
+
+    .brandmark {
+      background: linear-gradient(140deg, #9267d2, #3c9f9e);
+      color: #ffe4a1;
+      box-shadow: 0 0 18px #af83ff55
+    }
+
+    .nav:hover,
+    .nav.active {
+      background: #ffffff20;
+      color: #fff4c8
+    }
+
+    .nav.active {
+      box-shadow: inset 3px 0 #f8cb70
+    }
+
+    .nav b {
+      background: #ffffff25
+    }
+
+    .sidebar-bottom {
+      background: linear-gradient(135deg, #694b8e, #32636a);
+      border-color: #9574af
+    }
+
+    .mini-ornament {
+      background: #ffffff20;
+      color: #ffdc8e
+    }
+
+    header {
+      background: #fff8ffb8;
+      backdrop-filter: blur(12px)
+    }
+
+    .avatar {
+      background: linear-gradient(135deg, #d8bafa, #a1e4d3);
+      border-color: #ba9ddc
+    }
+
+    .status i {
+      background: #26a991;
+      box-shadow: 0 0 0 3px #d5efe5
+    }
+
+    .hero {
+      background: radial-gradient(ellipse at 78% 45%, #387e79 0%, #344f79 32%, #432565 70%, #2b1747 100%);
+      border-color: #77559c;
+      box-shadow: 0 10px 28px #50367c32;
+      isolation: isolate
+    }
+
+    .hero:after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image: radial-gradient(circle, #ffe6a6 1px, transparent 2px), radial-gradient(circle, #bcafff 1px, transparent 2px), radial-gradient(circle, #fff2cf 1px, transparent 2px);
+      background-size: 83px 71px, 117px 93px, 151px 111px;
+      background-position: 10px 8px, 40px 27px, 83px 50px;
+      opacity: .45;
+      animation: starlight 5s ease-in-out infinite
+    }
+
+    .hero:before {
+      border-color: #e5c47c66;
+      z-index: 1
+    }
+
+    .hero-copy {
+      z-index: 2
+    }
+
+    .hero h1 em {
+      color: #ffd58c;
+      text-shadow: 0 0 22px #fbc66b55
+    }
+
+    .hero-art {
+      filter: drop-shadow(0 0 16px #ffd27b44)
+    }
+
+    .primary {
+      background: linear-gradient(130deg, #6840a2, #3d618f);
+      box-shadow: 0 3px 9px #59378d33
+    }
+
+    .gold {
+      background: linear-gradient(120deg, #ffdc8c, #f3aa65)
+    }
+
+    .ghost {
+      border-color: #dbc8ff88
+    }
+
+    .panel {
+      background: linear-gradient(145deg, #fffaff, #f7efff);
+      box-shadow: 0 4px 13px #67468b12
+    }
+
+    .quick:first-child {
+      background: linear-gradient(130deg, #ecfcf5, #e9e5ff)
+    }
+
+    .quick:nth-child(2) {
+      background: linear-gradient(130deg, #fff0da, #f6e4ff)
+    }
+
+    .tile-icon {
+      background: linear-gradient(135deg, #a4e7d4, #b4b7ff);
+      color: #35416d
+    }
+
+    .tile-icon.chat-icon {
+      background: linear-gradient(135deg, #ffd58d, #e1b3ff);
+      color: #61357d
+    }
+
+    .text-btn,
+    .source {
+      color: #63399b
+    }
+
+    .tag {
+      background: #eee3ff;
+      border-color: #d5bcef;
+      color: #5a3483
+    }
+
+    .book-card,
+    .result,
+    .genre,
+    .chat-book {
+      transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease
+    }
+
+    .book-card:hover,
+    .result:hover,
+    .genre:hover,
+    .chat-book:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 20px #66409026;
+      border-color: #b18bd9
+    }
+
+    .cover {
+      position: relative;
+      box-shadow: 2px 5px 9px #39245040
+    }
+
+    .real-cover>img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 1
+    }
+
+    .real-cover>.cover {
+      width: 100%;
+      height: 100%;
+      box-shadow: none
+    }
+
+    .genre-heading {
+      margin: 24px 0 10px
+    }
+
+    .genre-heading h2 {
+      font: 400 26px var(--serif);
+      margin: 0
+    }
+
+    .genre-heading p {
+      margin: 3px 0
+    }
+
+    .genres {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 9px
+    }
+
+    .genre {
+      border: 1px solid #d7c5ec;
+      border-radius: 13px;
+      padding: 10px 12px;
+      text-align: left;
+      font-weight: 700;
+      background: linear-gradient(130deg, #f0e3ff, #e1d7ff);
+      display: flex;
+      align-items: center;
+      gap: 9px
+    }
+
+    .genre span {
+      font-size: 21px;
+      line-height: 1;
+      color: #7040ab
+    }
+
+    .genre:nth-child(4n+2) {
+      background: linear-gradient(130deg, #d7f7eb, #c8e8f5)
+    }
+
+    .genre:nth-child(4n+3) {
+      background: linear-gradient(130deg, #ffead0, #ffd9df)
+    }
+
+    .genre:nth-child(4n) {
+      background: linear-gradient(130deg, #e0e4ff, #e9d5ff)
+    }
+
+    .genre[aria-pressed=true] {
+      border: 2px solid #8055b7;
+      box-shadow: 0 0 0 2px #b897e54d
+    }
+
+    .bubble {
+      background: #eee2ff;
+      border: 1px solid #d9c5f0;
+      max-width: min(85%, 620px)
+    }
+
+    .bubble.user {
+      background: linear-gradient(125deg, #603998, #3e678b);
+      border-color: transparent
+    }
+
+    .bubble .source {
+      margin: 7px 8px 0 0;
+      font-size: 12px
+    }
+
+    .chat-book {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid #d0b8ed;
+      border-radius: 10px;
+      background: #fff8ff;
+      margin: 9px 0 0;
+      padding: 7px;
+      text-align: left;
+      min-width: 190px;
+      max-width: 100%
+    }
+
+    .chat-book .cover {
+      width: 37px;
+      height: 54px
+    }
+
+    .chat-book small {
+      display: block;
+      color: var(--muted)
+    }
+
+    .chat-book b {
+      font-family: var(--serif)
+    }
+
+    .dialog {
+      background: linear-gradient(145deg, #fffaff, #f3e9ff)
+    }
+
+    .chip:hover,
+    .chip:focus-visible {
+      background: #ead8ff
+    }
+
+    .scan-box {
+      background: #e9e3ff;
+      border-color: #b59bd9
+    }
+
+    @keyframes starlight {
+
+      0%,
+      100% {
+        opacity: .28;
+        transform: translateY(0)
+      }
+
+      50% {
+        opacity: .58;
+        transform: translateY(-3px)
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+
+      *,
+      *:before,
+      *:after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important
+      }
+    }
+
+    .hero-art .worm {
+      position: absolute;
+      right: 4%;
+      bottom: 3%;
+      width: 24%;
+      filter: drop-shadow(0 3px 6px #182d4080);
+      animation: worm-bob 4s ease-in-out infinite
+    }
+
+    .hero-art .worm svg {
+      width: 100%;
+      height: auto;
+      animation: none
+    }
+
+    @keyframes worm-bob {
+      50% {
+        transform: translateY(-5px) rotate(3deg)
+      }
+    }
+
+    .brand .brand-name {
+      font: 700 22px/1.05 var(--serif);
+      letter-spacing: -.9px;
+      min-width: 0
+    }
+
+    .brand .brand-name small {
+      font: 700 8px/1.3 var(--sans);
+      letter-spacing: 1.4px
+    }
+
+    .chat-page {
+      max-width: 1350px
+    }
+
+    .chat-page .messages {
+      height: clamp(340px, 58vh, 720px);
+      padding: 24px;
+      gap: 16px
+    }
+
+    .chat-page .bubble {
+      max-width: min(88%, 850px)
+    }
+
+    .chat-page .composer {
+      align-items: end
+    }
+
+    .composer textarea {
+      flex: 1;
+      min-width: 0;
+      resize: vertical;
+      min-height: 54px;
+      max-height: 220px;
+      border: 1px solid #d5c4e8;
+      border-radius: 12px;
+      background: #fffaff;
+      color: var(--ink);
+      padding: 12px;
+      font: inherit;
+      line-height: 1.5
+    }
+
+    .composer-hint {
+      padding: 0 16px 12px;
+      color: var(--muted);
+      font-size: 11px
+    }
+
+    .chat-page .suggestions {
+      padding-top: 4px
+    }
+
+    @media(max-width:760px) {
+      .chat-page .messages {
+        height: 50vh;
+        padding: 12px
+      }
+
+      .chat-page .bubble {
+        max-width: 94%
+      }
+
+      .brand .brand-name {
+        font-size: 20px
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar"><a class="brand" href="#overview"><span class="brandmark"
+          data-icon="book"></span><span class="brand-name">Once Upon a Tab<small>READING COMPANION</small></span></a>
+      <div class="nav-label">WORKSPACE</div>
+      <nav id="nav"><button data-page="overview" class="nav active"><i data-icon="grid"></i> Overview</button><button
+          data-page="scan" class="nav"><i data-icon="scan"></i> Scan a book</button><button data-page="explore"
+          class="nav"><i data-icon="books"></i> Explore books</button><button data-page="chat" class="nav"><i
+            data-icon="chat"></i> Librarian chat</button>
+        <div class="nav-label second">YOUR COLLECTION</div><button data-page="saved" class="nav"><i
+            data-icon="bookmark"></i> Reading list <b id="savedCount">0</b></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="mini-ornament" data-icon="spark"></div><strong>Reading with care</strong>
+        <p>Discover context and age guidance before turning the page.</p>
+      </div>
+    </aside>
+    <div class="shell">
+      <header><button class="menu" id="menu" aria-label="Toggle navigation" data-icon="menu"></button>
+        <div class="crumb"><span>Workspace</span><span class="slash">/</span><strong id="crumb">Overview</strong></div>
+        <div class="header-right"><span class="status"><i></i> Reader workspace</span><span class="avatar"
+            title="Reader">R</span></div>
+      </header>
+      <main id="main"></main>
+    </div>
+  </div>
+  <div id="overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-label="Book details">
+    <div class="dialog" id="dialog"></div>
+  </div>
+  <div id="toast" role="status"></div>
+  <script>const paths = {
+      book: '<path d="M3 5c4-1 7 0 9 3 2-3 5-4 9-3v13c-4-1-7 0-9 3-2-3-5-4-9-3zM12 8v13"/>',
+      grid: '<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>',
+      scan: '<path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m13-5v3a2 2 0 0 1-2 2h-3M3 12h18M8 8v8m4-8v8m4-8v8"/>',
+      books: '<path d="M4 4h4v16H4zM10 4h4v16h-4zM16 6l4-1 3 14-4 1z"/>',
+      chat: '<path d="M21 11a8 8 0 0 1-8 8H8l-5 3 1.5-6A8 8 0 1 1 21 11z"/><path d="M8 11h.1m4 0h.1m4 0h.1" stroke-width="3"/>',
+      bookmark: '<path d="M6 3h12v18l-6-4-6 4z"/>', spark: '<path d="M12 2l2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5z"/>',
+      arrow: '<path d="M4 12h15m-6-6 6 6-6 6"/>', camera: '<path d="M3 7h5l2-3h4l2 3h5v13H3z"/><circle cx="12" cy="13" r="4"/>',
+      search: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>', upload: '<path d="M12 16V3m-5 5 5-5 5 5M4 16v5h16v-5"/>',
+      menu: '<path d="M3 6h18M3 12h18M3 18h18"/>', close: '<path d="m5 5 14 14M19 5 5 19"/>', send: '<path d="m3 3 19 9-19 9 4-9zM7 12h15"/>'
+    };
+    const icon = n => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (paths[n] || '') + '</svg>';
+    document.querySelectorAll('[data-icon]').forEach(e => e.innerHTML = icon(e.dataset.icon));
+    const $ = s => document.querySelector(s);
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+    function heroArt() {
+      let lines = '', stars = '', leaves = '';
+      for (let i = 0; i < 12; i++) {let y = 151 + i * 3.8; lines += '<path d="M78 ' + y + ' Q133 ' + (y - 28) + ' 206 ' + (y + 7) + ' Q270 ' + (y - 32) + ' 333 ' + (y - 17) + '"/>'}
+      for (let i = 0; i < 7; i++) {let y = 218 + i * 3.3; lines += '<path d="M91 ' + y + ' l112 33 125 -37"/>'}
+      for (let i = 0; i < 24; i++) {let x = 35 + (i * 73) % 340, y = 24 + (i * 47) % 113; stars += '<path d="M' + x + ' ' + (y - 3) + 'v6m-3 -3h6" opacity="' + (.35 + (i % 4) * .15) + '"/>'}
+      for (let side of [0, 1]) {for (let i = 0; i < 8; i++) {let x = side ? 340 + i * 2 : 69 - i * 2, y = 191 - i * 12; leaves += '<ellipse cx="' + x + '" cy="' + y + '" rx="4" ry="12" transform="rotate(' + (side ? 48 : -48) + ' ' + x + ' ' + y + ')"/>'} }
+      return '<svg viewBox="0 0 390 300" fill="none" stroke="#dbbd7c" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><radialGradient id="halo"><stop stop-color="#d2ad67" stop-opacity=".2"/><stop offset="1" stop-color="#d2ad67" stop-opacity="0"/></radialGradient></defs><circle cx="205" cy="135" r="131" fill="url(#halo)" stroke="none"/><circle cx="205" cy="135" r="113" opacity=".3"/><circle cx="205" cy="135" r="105" stroke-dasharray="2 5" opacity=".5"/>' + stars + '<g opacity=".85"><path d="M94 244 Q42 224 51 104 M314 240 Q365 207 356 94"/>' + leaves + '</g><g fill="#294c38"><path d="M72 210l131 38 133-40v18l-133 42-131-40z"/><path d="M79 202l125 36 130-38 3 9-134 42-132-40z"/><path d="M85 188l118 35 125-40v17l-125 42-118-36z"/><path d="M83 185l119 34 128-39 2 8-129 42-120-36z"/></g><g opacity=".8">' + lines + '</g><path d="M69 153 Q126 120 205 154 Q263 111 338 132 L340 185 Q273 173 206 211 Q138 179 68 198z" fill="#284a36" stroke-width="2"/><path d="M77 148 Q135 117 205 151 Q266 112 331 127 L333 176 Q268 166 206 202 Q140 171 76 190z" fill="#375740"/><g transform="translate(0 -7)" opacity=".9">' + Array.from({length: 11}, (_, i) => '<path d="M80 ' + (156 + i * 3.5) + ' Q135 ' + (128 + i * 3.5) + ' 205 ' + (160 + i * 3.5) + ' Q266 ' + (120 + i * 3.5) + ' 330 ' + (135 + i * 3.5) + '"/>').join('') + '</g><path d="M205 150l1 51M73 195q65-17 133 14 66-35 132-24" stroke-width="2"/><path d="M206 202v24l10-7 8 3v-28" fill="#c59e5d"/><path d="M190 91l15-30 15 30m-25-10 10-20 10 20" opacity=".8"/><path d="M205 49v-9m-13 15-5-6m31 6 5-6" stroke-width="1.6"/></svg>';
+    }
+    function bookworm() {return '<div class="worm" aria-hidden="true"><svg viewBox="0 0 100 78"><path d="M13 58c-9-9 0-21 13-18 11 2 11 18 24 17 13-1 14-13 11-24-4-15 3-27 15-27 15 0 21 13 16 27-5 14-15 35-38 38-20 3-34-2-41-13z" fill="#80dcb0" stroke="#285b5a" stroke-width="2"/><path d="M27 44q-5 9 0 19m15-11q-4 10 1 17m18-25q9 5 17 4" fill="none" stroke="#3e977b" stroke-width="2"/><g fill="#fff1c8" stroke="#493564" stroke-width="2"><circle cx="69" cy="23" r="9"/><circle cx="87" cy="23" r="9"/><path d="M78 23h1"/></g><g fill="#493564"><circle cx="71" cy="23" r="3"/><circle cx="88" cy="23" r="3"/></g><path d="M75 37q6 6 12-1" fill="none" stroke="#493564" stroke-width="2" stroke-linecap="round"/><path d="M73 7l-5-6m15 5 5-5" stroke="#f4c576" stroke-width="2" stroke-linecap="round"/></svg></div>'}
+    const samples = [
+      {title: 'The Secret Garden', author: 'Frances Hodgson Burnett', year: '1911', category: 'Children’s classic', color: '#305c49', accent: '#e6c788', pattern: 0, guide: 'A childhood story about friendship, healing and nature. Some readers may want context for illness, bereavement and historical attitudes.', url: 'https://openlibrary.org/works/OL71028W/The_Secret_Garden'},
+      {title: 'Alice in Wonderland', author: 'Lewis Carroll', year: '1865', category: 'Fantasy', color: '#b46c48', accent: '#f5d9a0', pattern: 1, guide: 'A whimsical fantasy with strange encounters and occasional threat. Discuss confusing or unsettling scenes with younger readers.', url: 'https://openlibrary.org/works/OL138052W/Alice_in_Wonderland'},
+      {title: 'Pride and Prejudice', author: 'Jane Austen', year: '1813', category: 'Literary classic', color: '#435778', accent: '#e5d5a5', pattern: 2, guide: 'A social romance exploring marriage, class and first impressions. Historical social conventions may benefit from context.', url: 'https://openlibrary.org/works/OL66554W/Pride_and_Prejudice'}
+    ];
+    function illustratedCover(b) {
+      let col = b.color || '#426353', a = b.accent || '#efdfb1', p = b.pattern || 0;
+      let motif = '';
+      if (p === 0) {for (let i = 0; i < 9; i++) {let x = 12 + (i * 17) % 52, y = 57 + (i * 13) % 38; motif += '<path d="M' + x + ' ' + (y + 7) + 'q-8-6 0-12 8 6 0 12m0 0v6"/>'} }
+      if (p === 1) {motif = '<circle cx="36" cy="75" r="15"/><path d="M36 64v12l8 5M20 58l-4-7m37 8 5-7M27 90l-7 7m25-7 7 7"/>'}
+      if (p === 2) {for (let i = 0; i < 7; i++) {let x = 12 + i * 8; motif += '<path d="M' + x + ' 98q-8-18 0-32 8 14 0 32m0-5 4-15"/>'} }
+      let words = b.title.split(' '), ls = [], line = ''; for (const w of words) {if ((line + ' ' + w).trim().length > 13 && line) {ls.push(line); line = w} else line = (line + ' ' + w).trim()} if (line) ls.push(line);
+      return '<div class="cover"><svg viewBox="0 0 76 108" xmlns="http://www.w3.org/2000/svg"><rect width="76" height="108" fill="' + col + '"/><rect x="4" y="4" width="68" height="100" rx="1" fill="none" stroke="' + a + '" stroke-opacity=".7"/><path d="M8 6v96" stroke="#fff" opacity=".2"/><g fill="' + a + '" text-anchor="middle" font-family="Georgia" font-weight="bold">' + ls.slice(0, 3).map((l, i) => '<text x="39" y="' + (18 + i * 10) + '" font-size="8">' + esc(l) + '</text>').join('') + '</g><g fill="none" stroke="' + a + '" stroke-width="1" opacity=".85">' + motif + '</g><path d="M21 99h35" stroke="' + a + '"/></svg></div>';
+    }
+    function cover(b) {
+      let fallback = illustratedCover(b), url = b.coverUrl;
+      if (!url && b.title === 'The Secret Garden') url = 'https://covers.openlibrary.org/b/isbn/9780141321066-M.jpg?default=false';
+      if (!url && b.title === 'Alice in Wonderland') url = 'https://covers.openlibrary.org/b/isbn/9780141321073-M.jpg?default=false';
+      if (!url && b.title === 'Pride and Prejudice') url = 'https://covers.openlibrary.org/b/isbn/9780141439518-M.jpg?default=false';
+      if (!url) return fallback;
+      return fallback.replace('<div class="cover">', '<div class="cover real-cover">' + fallback + '<img alt="" loading="lazy" referrerpolicy="no-referrer" src="' + esc(safeURL(url)) + '" onerror="this.remove()">').replace('</svg></div>', '</svg></div></div>');
+    }
+    let page = 'overview', saved = [], chatLog = [], context = null, stream = null, scanTimer = null, scanToken = 0;
+    try {saved = JSON.parse(localStorage.getItem('folio-saved') || '[]'); if (!Array.isArray(saved)) saved = []} catch { }
+    const labels = {overview: 'Overview', scan: 'Scan a book', explore: 'Explore books', chat: 'Librarian chat', saved: 'Reading list'};
+    function notify(s) {let t = $('#toast'); t.textContent = s; t.classList.add('show'); clearTimeout(notify.timer); notify.timer = setTimeout(() => t.classList.remove('show'), 2500)}
+    function count() {$('#savedCount').textContent = saved.length}
+    function same(a, b) {return (a.id || a.title) === (b.id || b.title)}
+    function toggleSave(b) {let i = saved.findIndex(x => same(x, b)); if (i < 0) {saved.push(b); notify('Added to your reading list')} else {saved.splice(i, 1); notify('Removed from your reading list')} try {localStorage.setItem('folio-saved', JSON.stringify(saved))} catch { } count(); return i < 0}
+    function card(b, i, kind = 'sample') {return '<button class="panel book-card" data-book="' + i + '" data-kind="' + kind + '">' + cover(b) + '<div class="book-info"><h3>' + esc(b.title) + '</h3><div class="author">' + esc(b.author || 'Unknown author') + '</div><span class="tag">' + esc(b.category || 'Book record') + '</span></div></button>'}
+    function sectionHead(t, sub, action = '') {return '<div class="section-head"><div><h2>' + t + '</h2><p>' + sub + '</p></div>' + action + '</div>'}
+    function overview() {
+      return '<section class="hero"><div class="hero-copy"><div class="eyebrow">Your reading companion</div><h1>Discover books with <em>confidence.</em></h1><p>Scan a book, explore its context, and find age-aware reading guidance in one thoughtful workspace.</p><div class="actions"><button class="btn gold" data-go="scan">' + icon('scan') + ' Scan a book</button><button class="btn ghost" data-go="explore">Explore the shelf ' + icon('arrow') + '</button></div></div><div class="hero-art">' + heroArt() + bookworm() + '</div></section>' +
+        '<section>' + sectionHead('Reading workspace', 'Your tools for a more informed reading journey.') + '<div class="quick-grid"><article class="panel quick"><div class="quick-top"><span class="tile-icon">' + icon('scan') + '</span><h3>Book scanner</h3></div><p>Look up a book by barcode or ISBN and view information from trusted catalog sources.</p><button class="text-btn" data-go="scan">Open scanner ' + icon('arrow') + '</button></article><article class="panel quick"><div class="quick-top"><span class="tile-icon chat-icon">' + icon('chat') + '</span><h3>Librarian chat</h3></div><p>Ask about reading guidance, age suitability, or how to find the right next book.</p><button class="text-btn" data-go="chat">Start a conversation ' + icon('arrow') + '</button></article></div></section>' +
+        '<section>' + sectionHead('From the bookshelf', 'A few classics to start exploring.', '<button class="text-btn" data-go="explore">View shelf ' + icon('arrow') + '</button>') + '<div class="shelf">' + samples.map((b, i) => card(b, i)).join('') + '</div></section>';
+    }
+    function pageHead(t, sub) {return '<div class="page-intro"><h1 class="page-title">' + t + '</h1><p class="sub">' + sub + '</p></div>'}
+    function stopCamera() {scanToken++; clearInterval(scanTimer); scanTimer = null; if (stream) {stream.getTracks().forEach(t => t.stop()); stream = null} }
+    function go(p) {
+      if (!labels[p]) return; stopCamera(); closeDialog(); page = p; location.hash = p; $('#crumb').textContent = labels[p]; document.querySelectorAll('.nav').forEach(n => n.classList.toggle('active', n.dataset.page === p)); $('#sidebar').classList.remove('open'); let m = $('#main');
+      if (p === 'overview') m.innerHTML = overview();
+      if (p === 'scan') m.innerHTML = '<div class="page">' + pageHead('Scan a book', 'Read a barcode or enter an ISBN to retrieve a catalog record.') + '<div class="scan-layout"><div class="panel"><div class="scan-box"><div><div class="scan-frame">' + icon('scan') + '</div><strong>Barcode scanner</strong><p class="hint">Point your camera at the ISBN barcode on the back cover.</p><button class="btn primary" id="camera">' + icon('camera') + ' Start camera</button></div></div><video id="video" class="video hidden" playsinline muted></video><p class="hint" id="cameraStatus"></p><label class="btn outline" style="margin-top:8px">' + icon('upload') + ' Upload barcode image<input type="file" id="photo" accept="image/*" hidden></label></div><div class="panel"><h3>Enter an ISBN</h3><p class="hint">Find the 10 or 13 digit number near the barcode.</p><form id="isbnForm" class="field"><input id="isbn" aria-label="ISBN" placeholder="e.g. 9780141439518" required><button class="btn primary">Look up</button></form><p class="hint">Records are retrieved from Google Books, with Open Library as a fallback. Age guidance depends on available metadata.</p></div></div><div id="lookupResults" class="results"></div></div>';
+      if (p === 'explore') m.innerHTML = '<div class="page">' + pageHead('Explore books', 'Search the catalog or wander through a genre shelf.') + '<form class="field" id="searchForm"><input id="query" aria-label="Search books" placeholder="Search by title, author or ISBN" required><button class="btn primary">' + icon('search') + ' Search</button></form><div class="genre-heading"><h2>Browse by genre</h2><p class="hint">Choose a shelf to discover books in that category.</p></div><div class="genres">' + genres.map((g, i) => '<button class="genre" data-genre="' + i + '" aria-pressed="false"><span>' + g.symbol + '</span>' + g.name + '</button>').join('') + '</div><div id="exploreResults"><div class="shelf">' + samples.map((b, i) => card(b, i)).join('') + '</div></div></div>';
+      if (p === 'saved') m.innerHTML = '<div class="page">' + pageHead('Your reading list', 'Saved books stay in this browser.') + (saved.length ? '<div class="shelf">' + saved.map((b, i) => card(b, i, 'saved')).join('') + '</div>' : '<div class="panel empty">Your reading list is empty. <button class="text-btn" data-go="explore">Explore books ' + icon('arrow') + '</button></div>') + '</div>';
+      if (p === 'scan') {
+        m.querySelector('.page').insertAdjacentHTML('beforeend', '<div class="panel" style="margin-top:16px"><h3>Identify a cover photo</h3><p class="hint">Upload a clear front cover. Text recognition can suggest catalog matches from the title and author.</p><label class="btn outline">' + icon('upload') + ' Choose cover photo<input type="file" id="coverPhoto" accept="image/*" hidden></label><p class="hint" id="ocrStatus" aria-live="polite"></p></div>');
+      }
+      if (p === 'overview') {
+        let card = m.querySelectorAll('.quick')[1];
+        card.insertAdjacentHTML('beforeend', '<form id="quickChat" class="field" style="margin-bottom:0"><input aria-label="Ask librarian" placeholder="Ask a question… " required><button class="btn primary" aria-label="Send question">' + icon('send') + '</button></form>');
+      }
+      if (p === 'chat') renderChat();
+      window.scrollTo(0, 0);
+    }
+    function renderChat() {let m = $('#main'); m.innerHTML = '<div class="page chat-page">' + pageHead('Librarian chat', 'Ask about a book, explore its themes, or discover your next read.') + '<div class="panel chat-panel"><div class="chat-head"><span class="tile-icon chat-icon">' + icon('chat') + '</span><div><h3>Once Upon a Tab librarian</h3><div class="hint">Catalog and Wikipedia sources · ongoing conversation</div></div></div><div class="messages" id="messages" aria-live="polite"></div><div class="suggestions">' + ['Describe Twisted Games', 'Is 400 Days suitable for teens?', 'Recommend fantasy books'].map(q => '<button class="chip" data-question="' + esc(q) + '">' + esc(q) + '</button>').join('') + '</div><form class="composer" id="chatForm"><textarea id="chatInput" aria-label="Message librarian" rows="2" placeholder="Ask about a book or request recommendations…" required></textarea><button class="btn primary" aria-label="Send message">' + icon('send') + '</button></form><div class="composer-hint">Enter to send · Shift + Enter for a new line</div></div></div>'; paintChat()}
+    function paintChat() {let e = $('#messages'); if (!e) return; e.innerHTML = [{role: 'assistant', text: 'Welcome to Once Upon a Tab. Ask me about any book, its reading guidance, or tell me what you like and I’ll search for recommendations.'}, ...chatLog].map(x => '<div class="bubble ' + (x.role === 'user' ? 'user' : '') + '">' + esc(x.text) + (x.books || []).map(b => {let i = chatBooks.indexOf(b); if (i < 0) i = chatBooks.push(b) - 1; return '<button class="chat-book" data-chat-book="' + i + '">' + cover(b) + '<span><b>' + esc(b.title) + '</b><small>' + esc(b.author) + '</small></span></button>'}).join('') + (x.links || []).map(s => sourceLink(s.url, s.label)).join(' ') + '</div>').join(''); e.scrollTop = e.scrollHeight}
+    function legacyAsk(q) {
+      q = q.trim(); if (!q) return; chatLog.push({role: 'user', text: q}); let l = q.toLowerCase(), r;
+      if (/scan|barcode|isbn|camera/.test(l)) r = 'Open Scan a book, then start your camera and point it at the barcode. You can also upload a barcode image or type the ISBN. Once Upon a Tab looks up the catalog record and shows its source.';
+      else if (/age|rating|minor|suitable|child|guidance/.test(l)) r = 'Books rarely have a universal age rating. Check the publisher’s description, subject tags and any available content notes. Consider the reader’s maturity and discuss themes together. A catalog age range is a starting point, not a guarantee.';
+      else if (/fantasy|recommend|gentle|next book/.test(l)) r = 'Try exploring Alice in Wonderland for whimsical fantasy or The Secret Garden for a gentler nature-centered story. Both are on the starter shelf. Check each book’s context before choosing for a younger reader.';
+      else if (context && /this|book|summary|about/.test(l)) r = context.title + ' by ' + context.author + '. ' + (context.description || context.guide || 'Open the catalog record for more information.') + ' Catalog descriptions can be incomplete.';
+      else r = 'I can help with scanning, reading guidance and starter recommendations. Try asking about age guidance or a genre, or search the catalog in Explore books for a specific title.';
+      chatLog.push({role: 'assistant', text: r}); paintChat();
+    }
+    let remote = [], lookup = [];
+    const genres = [
+      {name: 'Fantasy', symbol: '✦', query: 'fantasy'}, {name: 'Mystery', symbol: '⌕', query: 'mystery'},
+      {name: 'Thriller', symbol: '⚡', query: 'thriller'}, {name: 'Romance', symbol: '♡', query: 'romance'},
+      {name: 'Science fiction', symbol: '✧', query: 'science fiction'}, {name: 'Horror', symbol: '☾', query: 'horror'},
+      {name: 'Historical fiction', symbol: '⌛', query: 'historical fiction'}, {name: 'Literary fiction', symbol: '❧', query: 'literary fiction'},
+      {name: 'Young adult', symbol: '✿', query: 'young adult'}, {name: 'Adventure', symbol: '➶', query: 'adventure fiction'},
+      {name: 'Biography', symbol: '♙', query: 'biography'}, {name: 'Nonfiction', symbol: '▤', query: 'nonfiction'},
+      {name: 'Self-help', symbol: '☀', query: 'self help'}, {name: 'Poetry', symbol: '♫', query: 'poetry'},
+      {name: 'History', symbol: '◷', query: 'history'}, {name: 'Graphic novels', symbol: '▧', query: 'graphic novels'}
+    ];
+    let chatBooks = [], chatContext = null, chatQueue = Promise.resolve();
+    const knownBooks = [
+      {title: 'Twisted Games', author: 'Ana Huang', category: 'Contemporary romance', coverUrl: 'https://covers.openlibrary.org/b/isbn/9781728274874-M.jpg?default=false', url: 'https://anahuang.com/books/twisted-games-special-edition/', description: 'Princess Bridget and her protective bodyguard Rhys face a forbidden attraction as royal duty complicates their choices.', guide: 'Suggested for mature readers (18+). The author warns of explicit sexual content and profanity. This is an editorial suggestion based on the author’s warning.', related: ['Twisted Love', 'Twisted Hate', 'Twisted Lies']},
+      {title: '400 Days', author: 'Chetan Bhagat', category: 'Mystery and romance', coverUrl: 'https://covers.openlibrary.org/b/isbn/9781542094085-M.jpg?default=false', url: 'https://www.chetanbhagat.com/books/400-days/', description: 'Detective Keshav investigates the disappearance of a young girl whose mother refuses to give up hope.', guide: 'Suggested for older teens and adults (16+). The mystery concerns a missing child and explores emotionally difficult relationships. Preview the suspenseful themes for sensitive readers.', guideNote: '16+ is Once Upon a Tab’s editorial suggestion based on the premise. The author’s page does not provide a formal age rating.', related: ['One Arranged Murder', 'The Girl in Room 105', '2 States', 'Half Girlfriend']},
+      ...['Twisted Love', 'Twisted Hate', 'Twisted Lies'].map(title => ({title, author: 'Ana Huang', category: 'Contemporary romance', url: 'https://anahuang.com/'})),
+      ...['One Arranged Murder', 'The Girl in Room 105', '2 States', 'Half Girlfriend'].map(title => ({title, author: 'Chetan Bhagat', category: 'Fiction', url: 'https://www.chetanbhagat.com/books/'}))
+    ];
+    function findKnown(q) {
+      let n = normalizedTitle(q);
+      if (n.includes('thriller games')) return knownBooks[0];
+      return [...knownBooks, ...editorialProfiles, ...samples].filter(b => (' ' + n + ' ').includes(' ' + normalizedTitle(b.title) + ' ')).sort((a, b) => b.title.length - a.title.length)[0];
+    }
+    function chatQuery(q) {
+      return q.replace(/[?!.]+$/, '').replace(/^(please\s+)?(can you\s+)?(tell me about|describe|summarize|give me (a |the )?(description|summary|age rating) of|what is (the )?(age rating|description|summary) (of|for)|what is|who wrote|is|about|i (really )?(like|love|enjoy|liked|loved)|recommend books like|books like|more books like)\s+/i, '')
+        .replace(/^(?:the )?(?:plot|story|themes|characters|setting|ending|age rating) (?:of|for)\s+/i, '')
+        .replace(/\s+(appropriate|suitable|safe|okay|ok)\s+for\b.*$/i, '').replace(/\s+(for (a )?\d+(-year-old)?|18\+|16\+).*$/i, '').trim();
+    }
+    function bookSource(b) {return {label: b.source || 'Author / publisher', url: b.url}}
+    function mergeKnown(b) {
+      let k = knownBooks.find(x => normalizedTitle(x.title) === normalizedTitle(b.title) && normalizedTitle(b.author).includes(normalizedTitle(x.author)));
+      return k ? {...b, ...(!b.description && k.description ? {description: k.description, descriptionSource: {label: 'Author’s book page', url: k.url}} : {}), guide: k.guide, guideNote: k.guideNote, related: k.related} : b;
+    }
+    function ask(q) {
+      q = q.trim(); if (!q) return;
+      let slot = {role: 'assistant', text: 'Looking through the sources…'};
+      chatLog.push({role: 'user', text: q}, slot); paintChat();
+      chatQueue = chatQueue.then(() => answerQuestion(q, slot)).catch(() => {slot.text = 'Something went wrong. Please try again.'; paintChat()});
+    }
+    async function answerQuestion(q, slot) {
+      let reply = {role: 'assistant', text: ''};
+      try {
+        let l = q.toLowerCase(), known = findKnown(q), age = /\bage\b|rating|18\+|16\+|\b(teen|adult|suitable|appropriate|minor|guidance|mature)\b/.test(l);
+        let rec = /recommend|similar|more (books|like|by)|more .+ books|books (like|by)|suggest|\bi (really )?(like|love|enjoy|liked|loved)\b/.test(l);
+        if (/scan|barcode|camera/.test(l) && !known) {reply.text = 'Use Scan a book to read an ISBN barcode, upload a cover photo, or enter an ISBN manually.'}
+        else if (rec) {
+          let author = known?.author || knownBooks.find(b => l.includes(b.author.toLowerCase()))?.author || '', genre = genres.find(g => l.includes(g.query) || l.includes(g.name.toLowerCase()));
+          let authorMatch = q.match(/(?:books by|more by|author)\s+([a-z][a-z .'-]+)/i); if (authorMatch) author = authorMatch[1].replace(/[?.!]+$/, '').trim();
+          let base = known || (!genre && !author && /\b(it|this|that|these|similar)\b/.test(l) ? chatContext : null);
+          if (base && !author) author = base.author;
+          if (!base && !author && !genre) {let term = chatQuery(q); let hits = await searchCatalog(term); base = hits.find(b => normalizedTitle(q).includes(normalizedTitle(b.title))) || hits[0]; author = base?.author || ''}
+          if (author === 'Unknown author') author = '';
+          let titles = known?.related || [], candidates = titles.map(t => knownBooks.find(b => b.title === t)).filter(Boolean);
+          if (author) {try {let hits = await searchCatalog('inauthor:' + author); candidates.unshift(...hits.filter(b => normalizedTitle(b.author).includes(normalizedTitle(author))))} catch { } }
+          else if (genre) {candidates = await searchCatalog('subject:' + genre.query)}
+          else if (base) {candidates = await searchCatalog('subject:' + base.category)}
+          let seen = new Set(); candidates = candidates.filter(b => {let t = normalizedTitle(b.title); if (!t || t === normalizedTitle(base?.title) || seen.has(t)) return false; seen.add(t); return true}).slice(0, 5).map(mergeKnown);
+          if (base) chatContext = base;
+          reply.text = candidates.length ? (author ? 'Here are more books by ' + author + '.' : genre ? 'Here are some ' + genre.name.toLowerCase() + ' picks.' : 'Here are related catalog picks.') + ' Open a cover for details.' : 'I couldn’t retrieve matching recommendations. Try a title, author, or genre.';
+          reply.books = candidates;
+        } else {
+          let b = known || ((/\b(it|this|that|its|story|themes|characters|ending)\b|more details|explain more|tell me more/.test(l)) && !(/\bby\b/.test(l) && /\b(book|novel)\b/.test(l)) ? chatContext : null);
+          if (!b) {let term = chatQuery(q); if (!term || /^(age rating|how do age ratings work|age ratings work|how do book age ratings work)$/i.test(term)) {reply.text = 'Books often lack a universal age rating. I can check a specific title for audience labels and content notes. Which book?'} else {let hits = await searchCatalog(term); b = hits.find(x => normalizedTitle(q).includes(normalizedTitle(x.title))) || hits[0]; if (!b) reply.text = 'I couldn’t find that title. Try the full title and author.'} }
+          if (b) {
+            let previous = b === chatContext; b = mergeKnown(b);
+            let [full, wiki] = previous ? [b, b.wiki || null] : await Promise.all([enrichBook(b), wikiOverview(b)]);
+            if (wiki) full.wiki = wiki; chatContext = full; let g = readingProfile(full);
+            let overview = full.description || wiki?.extract || 'A description is unavailable in the current records.';
+            if (!full.description && wiki) {full.description = wiki.extract; full.descriptionSource = wiki.source}
+            if (/\bwho (wrote|is the author)|\bauthor\b/.test(l) && !age) {
+              reply.text = full.title + ' is credited to ' + full.author + '.' + (full.year ? ' This catalog edition dates to ' + full.year + '.' : '');
+            } else if (/\b(theme|themes|characters|plot|ending|setting|series|published|publication)\b/.test(l) && !age) {
+              let detail = wiki?.extract || overview;
+              if (/\b(ending|series|published|publication)\b/.test(l) && !detail.toLowerCase().includes((l.match(/ending|series|published|publication/) || [''])[0])) {
+                reply.text = 'For ' + full.title + ', the available overview does not establish that detail.' + (full.year ? ' The catalog lists the edition year as ' + full.year + '.' : '') + '\n' + detail;
+              } else reply.text = 'For ' + full.title + ', the available overview says\n' + detail;
+            } else reply.text = full.title + ' by ' + full.author + '.\n' + (age ? '' : overview + '\n') + g.label + '. ' + g.text + (g.themes.length ? ' Topics to consider ' + g.themes.join(', ') + '.' : '') + '\n' + g.note;
+            reply.books = [full]; reply.links = [...(g.sources || []), full.descriptionSource || bookSource(full), ...(wiki ? [wiki.source] : [])];
+          }
+        }
+      } catch {reply.text = 'The catalog could not be reached. Please try again, or give me a different title or author.'}
+      Object.assign(slot, reply); paintChat();
+    }
+    async function browseGenre(i) {
+      let g = genres[i], box = $('#exploreResults'); if (!g || !box) return;
+      document.querySelectorAll('[data-genre]').forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.genre) === i)));
+      box.innerHTML = '<div class="panel empty">Opening the ' + esc(g.name) + ' shelf…</div>';
+      try {let hits = await searchCatalog('subject:' + g.query); if (!box.isConnected) return; remote = hits; box.innerHTML = '<div class="genre-heading"><h2>' + esc(g.name) + ' shelf</h2></div><div class="shelf">' + hits.map((b, j) => card(b, j, 'remote')).join('') + '</div>' + (hits.length ? '' : '<div class="empty">No catalog matches found.</div>')}
+      catch {box.innerHTML = '<div class="panel empty">This shelf could not load. Check your connection and try again.</div>'}
+    }
+    async function request(url) {let r = await fetch(url, {signal: AbortSignal.timeout(12000)}); if (!r.ok) throw Error('Catalog unavailable'); return r.json()}
+    async function wikiOverview(b) {
+      if (!b.title || !b.author || b.author === 'Unknown author') return null;
+      try {
+        let params = new URLSearchParams({action: 'query', generator: 'search', gsrsearch: b.title + ' ' + b.author + ' book', gsrlimit: '5', prop: 'extracts|info', exintro: '1', explaintext: '1', exchars: '900', inprop: 'url', format: 'json', formatversion: '2', origin: '*'});
+        let r = await fetch('https://en.wikipedia.org/w/api.php?' + params, {signal: AbortSignal.timeout(7000)}); if (!r.ok) return null;
+        let data = await r.json(), title = normalizedTitle(b.title), author = normalizedTitle(b.author).split(' ').at(-1);
+        let p = (data.query?.pages || []).find(x => normalizedTitle(x.title).includes(title) && x.extract && normalizedTitle(x.extract).includes(author) && /\b(novel|book|fiction|memoir|poetry|biography)\b/i.test(x.extract) && !/may refer to|disambiguation/i.test(x.extract.slice(0, 180)));
+        return p ? {extract: p.extract.slice(0, 900), source: {label: 'Wikipedia · CC BY-SA', url: p.fullurl || 'https://en.wikipedia.org/?curid=' + p.pageid}} : null;
+      } catch {return null}
+    }
+    function plainText(value) {
+      let s = typeof value === 'string' ? value : value?.value || '';
+      return new DOMParser().parseFromString(s, 'text/html').body.textContent.replace(/\s+/g, ' ').trim();
+    }
+    const normalizedTitle = s => String(s || '').toLowerCase().replace(/[^a-z0-9 ]/g, '').replace(/\s+/g, ' ').trim();
+    const editorialProfiles = [
+      {
+        title: 'It Ends with Us', author: 'Colleen Hoover',
+        description: 'Lily Bloom moves to Boston to build a life and open a flower shop. As she begins a relationship with Ryle, memories of her first love, Atlas, return. The novel explores love, family history and the difficult choices surrounding an abusive relationship.',
+        label: 'Suggested for mature readers (18+)',
+        text: 'The publisher categorizes this as New Adult romance. It includes domestic abuse and sexual content, along with emotionally intense relationship themes. Younger readers may find these scenes distressing.',
+        themes: ['Domestic abuse', 'Sexual content', 'Intense relationships'],
+        sources: [{label: 'Publisher · New Adult', url: 'https://www.simonandschuster.co.uk/books/It-Ends-With-Us/Colleen-Hoover/9781471156274'}, {label: 'Common Sense Media · review', url: 'https://www.commonsensemedia.org/book-reviews/it-ends-with-us-book-1'}]
+      }
+    ];
+    function editorialProfile(b) {return editorialProfiles.find(p => (' ' + normalizedTitle(b.title) + ' ').includes(' ' + normalizedTitle(p.title) + ' ') && normalizedTitle(b.author).includes(normalizedTitle(p.author)))}
+    function readingProfile(b) {
+      if (b.guide && knownBooks.some(k => k.guide === b.guide)) return {label: 'Reading guidance', text: b.guide, themes: [], note: b.guideNote || 'Editorial suggestion based on the author’s content warning.', sources: [{label: 'Author’s book page', url: knownBooks.find(k => k.guide === b.guide).url}]};
+      if (b.guide) return {label: 'Starter shelf guidance', text: b.guide, themes: [], note: 'Editorial guidance for this starter shelf title.'};
+      let p = editorialProfile(b); if (p) return {...p, note: '18+ is Once Upon a Tab’s conservative suggestion based on the cited content and publishing category. It is not a universal rating.'};
+      let meta = [b.category, ...(b.subjects || []), b.description].filter(Boolean).join(' ').toLowerCase();
+      let themes = [];
+      for (let [pattern, label] of [[/domestic (violence|abuse)|intimate partner violence/, 'Domestic abuse'], [/sexual (content|violence|assault)|rape|erotica/, 'Sexual content or violence'], [/suicid|self.harm/, 'Self-harm or suicide'], [/murder|graphic violence|horror|warfare/, 'Violence or frightening events'], [/death|bereavement|grief/, 'Death or grief'], [/drug abuse|addiction/, 'Substance use']]) if (pattern.test(meta)) themes.push(label);
+      let audience = [b.audience, b.category, ...(b.subjects || [])].filter(Boolean).join(' ').toLowerCase(), label, text;
+      if (/young adult|teen fiction|teenage/.test(audience)) {label = 'Suggested for teens (13+)'; text = 'Catalog subjects identify a teen or young adult audience. Review the themes below for the individual reader.'}
+      else if (/children|juvenile|middle grade|picture books|juvenile fiction/.test(audience)) {label = 'Children’s category'; text = 'Catalog subjects identify a children’s audience. The appropriate age varies with reading level and the specific edition.'}
+      else if (/new adult|adult fiction|adult only|erotica/.test(audience) || b.maturity === 'MATURE') {label = 'Mature readership'; text = 'The catalog marks this as adult or mature material. Review the themes and description before choosing for a younger reader.'}
+      else {label = themes.length ? 'Review with a younger reader' : 'Audience not yet established'; text = themes.length ? 'The catalog mentions potentially sensitive themes. Consider the reader’s maturity and review the relevant passages before recommending it to a child.' : 'No clear audience label appears in the available record. For a child, preview the description and sample pages for language, violence and relationship themes before choosing.'}
+      return {label, text, themes, note: 'Suggestions are based on available catalog metadata. Theme matches may be incomplete and do not establish a formal age rating.', sources: (b.detailSources || [])}
+    }
+    async function enrichBook(b) {
+      let full = {...b, detailSources: [...(b.detailSources || [])]}, p = editorialProfile(b);
+      if (full.description && !full.descriptionSource) full.descriptionSource = {label: full.source || 'Catalog', url: full.url};
+      if (p) {if (!full.description) {full.description = p.description; full.descriptionSource = p.sources[0]} }
+      if (b.id?.startsWith('g:')) {
+        try {
+          let v = await request('https://www.googleapis.com/books/v1/volumes/' + encodeURIComponent(b.id.slice(2))), g = googleBook(v), d = plainText(g.description);
+          if (d) {full.description = d; full.descriptionSource = {label: 'Google Books', url: g.url}}
+          full.subjects = [...(v.volumeInfo?.categories || [])]; full.maturity = g.maturity || full.maturity;
+        } catch { }
+      }
+      let key = b.id?.startsWith('o:') ? b.id.slice(2) : null;
+      if (!key) {
+        try {
+          let data = await request('https://openlibrary.org/search.json?title=' + encodeURIComponent(b.title) + '&author=' + encodeURIComponent(b.author) + '&limit=8&fields=key,title,author_name');
+          let match = (data.docs || []).find(d => normalizedTitle(d.title) === normalizedTitle(b.title) && (d.author_name || []).some(a => normalizedTitle(b.author).includes(normalizedTitle(a))));
+          if (match) key = match.key;
+        } catch { }
+      }
+      if (key && /^\/works\/OL\d+W$/.test(key)) {
+        try {
+          let w = await request('https://openlibrary.org' + key + '.json'), d = plainText(w.description);
+          if (d && !full.description) {full.description = d; full.descriptionSource = {label: 'Open Library · work description', url: 'https://openlibrary.org' + key}}
+          full.subjects = [...new Set([...(full.subjects || []), ...(w.subjects || [])])];
+          full.detailSources.push({label: 'Open Library · subjects', url: 'https://openlibrary.org' + key});
+        } catch { }
+      }
+      return full;
+    }
+    function googleBook(v) {let d = v.volumeInfo || {}; return {id: 'g:' + v.id, title: d.title || 'Untitled', author: (d.authors || []).join(', ') || 'Unknown author', year: (d.publishedDate || '').slice(0, 4), category: (d.categories || [])[0] || 'Catalog record', description: (d.description || '').replace(/<[^>]*>/g, ''), maturity: d.maturityRating || '', coverUrl: (d.imageLinks?.extraLarge || d.imageLinks?.large || d.imageLinks?.medium || d.imageLinks?.thumbnail || '').replace(/^http:/, 'https:'), url: 'https://books.google.com/books?id=' + encodeURIComponent(v.id), source: 'Google Books', color: '#526c59', accent: '#e8d39d', pattern: 2}}
+    function openBook(v) {return {id: 'o:' + v.key, title: v.title || 'Untitled', author: (v.author_name || []).join(', ') || 'Unknown author', year: v.first_publish_year || '', category: (v.subject || [])[0] || 'Catalog record', description: '', coverUrl: v.cover_i ? 'https://covers.openlibrary.org/b/id/' + v.cover_i + '-M.jpg?default=false' : '', url: 'https://openlibrary.org' + v.key, source: 'Open Library', color: '#886148', accent: '#f1dbac', pattern: 1}}
+    async function searchCatalog(q, isISBN = false) {
+      try {let d = await request('https://www.googleapis.com/books/v1/volumes?q=' + encodeURIComponent(isISBN ? 'isbn:' + q : q) + '&maxResults=12'); let books = (d.items || []).map(googleBook); if (books.length) return books} catch { }
+      let d = await request('https://openlibrary.org/search.json?' + (isISBN ? 'isbn=' : 'q=') + encodeURIComponent(q) + '&limit=12&fields=key,title,author_name,first_publish_year,subject,cover_i'); return (d.docs || []).map(openBook)
+    }
+    function resultList(arr, kind) {return arr.length ? '<div class="results">' + arr.map((b, i) => '<button class="panel result" data-book="' + i + '" data-kind="' + kind + '">' + cover(b) + '<div class="book-info"><h3>' + esc(b.title) + '</h3><div class="author">' + esc(b.author) + ' · ' + esc(b.source || 'Starter shelf') + '</div></div>' + icon('arrow') + '</button>').join('') + '</div>' : '<div class="panel empty">No matching books found. Try a different title or ISBN.</div>'}
+    function safeURL(u) {try {let x = new URL(u); return x.protocol === 'https:' ? x.href : '#'} catch {return '#'} }
+    function renderBook(b, loading = false) {
+      if (!b) return; context = b; let isSaved = saved.some(x => same(x, b)), g = readingProfile(b);
+      $('#dialog').innerHTML = '<button class="close" aria-label="Close details" id="closeDialog">' + icon('close') + '</button><div class="dialog-top">' + cover(b) + '<div><div class="hint">' + esc(b.source || 'Starter shelf') + '</div><h2>' + esc(b.title) + '</h2><div class="author">' + esc(b.author) + (b.year ? ' · ' + esc(b.year) : '') + '</div><span class="tag">' + esc(b.category || 'Book') + '</span></div></div>' +
+        '<div class="detail-block"><h3>About this book</h3><div class="description">' + esc(b.description || (loading ? 'Looking up a fuller description…' : 'The available catalog records do not include a description for this edition. Try the linked catalog or another edition.')) + '</div>' + (b.descriptionSource ? sourceLink(b.descriptionSource.url, b.descriptionSource.label) : '') + '</div>' +
+        '<div class="detail-block"><h3>Reading guidance</h3><strong>' + esc(g.label) + '</strong><div>' + esc(g.text) + '</div>' + (g.themes.length ? '<p><b>Topics to consider</b><br>' + g.themes.map(t => '<span class="tag">' + esc(t) + '</span>').join(' ') + '</p>' : '') +
+        (g.sources || []).map(s => sourceLink(s.url, s.label)).join(' ') + '<p class="hint">' + esc(g.note) + '</p></div>' +
+        '<div class="actions" style="margin-top:16px"><button class="btn primary" id="saveBook">' + icon('bookmark') + (isSaved ? 'Remove from list' : 'Save to reading list') + '</button><button class="btn outline" id="askBook">' + icon('chat') + ' Ask librarian</button>' + sourceLink(b.url, 'View catalog') + '</div>';
+      $('#overlay').classList.remove('hidden'); $('#closeDialog').focus(); $('#closeDialog').onclick = closeDialog; $('#saveBook').onclick = () => {toggleSave(b); renderBook(b)}; $('#askBook').onclick = () => {closeDialog(); go('chat'); ask('Tell me about ' + b.title)};
+    }
+    function sourceLink(url, label) {return '<a class="text-btn source" href="' + esc(safeURL(url)) + '" target="_blank" rel="noopener noreferrer">' + esc(label) + ' ↗</a>'}
+    let detailRequest = 0;
+    function showBook(b) {
+      if (!b) return; let id = ++detailRequest, p = editorialProfile(b);
+      if (p && !b.description) b = {...b, description: p.description, descriptionSource: p.sources[0]};
+      renderBook(b, true);
+      enrichBook(b).then(full => {if (id === detailRequest && !$('#overlay').classList.contains('hidden')) renderBook(full)}).catch(() => {if (id === detailRequest && !$('#overlay').classList.contains('hidden')) renderBook(b)});
+    }
+    function closeDialog() {$('#overlay').classList.add('hidden')}
+    async function lookupISBN(raw) {let isbn = raw.replace(/[^0-9Xx]/g, '').toUpperCase(); if (!/^(\d{13}|\d{9}[\dX])$/.test(isbn)) {notify('Enter a 10 or 13 digit ISBN'); return } stopCamera(); let box = $('#lookupResults'); if (!box) return; box.innerHTML = '<div class="panel empty">Looking up the ISBN…</div>'; try {lookup = await searchCatalog(isbn, true); if (!$('#lookupResults')) return; box.innerHTML = resultList(lookup, 'lookup')} catch {box.innerHTML = '<div class="panel empty">Catalog sources could not be reached. Check your connection and try again.</div>'} }
+    let decoderPromise;
+    function loadDecoder() {if (window.ZXing) return Promise.resolve(window.ZXing); if (!decoderPromise) decoderPromise = new Promise((resolve, reject) => {let s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js'; s.onload = () => window.ZXing ? resolve(window.ZXing) : reject(Error('Decoder unavailable')); s.onerror = () => {decoderPromise = null; reject(Error('Decoder unavailable'))}; document.head.appendChild(s)}); return decoderPromise}
+    async function decodeImage(url) {
+      if ('BarcodeDetector' in window) {try {let img = new Image(); img.src = url; await img.decode(); let found = await new BarcodeDetector({formats: ['ean_13', 'ean_8', 'upc_a']}).detect(img); if (found.length) return found[0].rawValue} catch { } }
+      let z = await loadDecoder(); let reader = new z.BrowserMultiFormatReader(); let result = await reader.decodeFromImageUrl(url); return result.getText()
+    }
+    async function startCamera() {
+      if (stream) {stopCamera(); let v = $('#video'); if (v) v.classList.add('hidden'); $('#camera').innerHTML = icon('camera') + ' Start camera'; $('#cameraStatus').textContent = 'Camera stopped.'; return }
+      let status = $('#cameraStatus'); status.textContent = 'Starting camera…'; let token = ++scanToken;
+      try {
+        if (!navigator.mediaDevices?.getUserMedia) throw Error('Camera requires localhost or HTTPS'); let s = await navigator.mediaDevices.getUserMedia({video: {facingMode: 'environment'}, audio: false}); if (token !== scanToken || !$('#video')) {s.getTracks().forEach(t => t.stop()); return } stream = s; let v = $('#video'); v.srcObject = s; v.classList.remove('hidden'); await v.play(); $('#camera').innerHTML = icon('camera') + ' Stop camera'; status.textContent = 'Point the camera at the ISBN barcode.'; let busy = false;
+        scanTimer = setInterval(async () => {if (busy || !v.videoWidth) return; busy = true; try {let c = document.createElement('canvas'); c.width = v.videoWidth; c.height = v.videoHeight; c.getContext('2d').drawImage(v, 0, 0); let val = await decodeImage(c.toDataURL('image/png')); if (/^97[89]\d{10}$/.test(val) || /^\d{9}[\dX]$/.test(val)) {if (token !== scanToken) return; v.classList.add('hidden'); $('#camera').innerHTML = icon('camera') + ' Start camera'; status.textContent = 'ISBN detected: ' + val; $('#isbn').value = val; lookupISBN(val)} } catch { } finally {busy = false} }, 900)
+      } catch (e) {stopCamera(); status.textContent = 'Camera unavailable. Use an uploaded barcode image or enter the ISBN. ' + (e.message || '')}
+    }
+    document.addEventListener('click', e => {
+      let genre = e.target.closest('[data-genre]'); if (genre) {browseGenre(Number(genre.dataset.genre)); return }
+      let chatBook = e.target.closest('[data-chat-book]'); if (chatBook) {showBook(chatBooks[Number(chatBook.dataset.chatBook)]); return }
+      let goBtn = e.target.closest('[data-go],[data-page]'); if (goBtn) {go(goBtn.dataset.go || goBtn.dataset.page); return }
+      let book = e.target.closest('[data-book]'); if (book) {let arr = {sample: samples, saved, remote, lookup}[book.dataset.kind]; showBook(arr?.[Number(book.dataset.book)]); return }
+      let q = e.target.closest('[data-question]'); if (q) {ask(q.dataset.question); return }
+      if (e.target.closest('#camera')) {startCamera(); return }
+      if (e.target === $('#overlay')) closeDialog();
+      if (e.target.closest('#menu')) $('#sidebar').classList.toggle('open');
+    });
+    document.addEventListener('submit', async e => {
+      if (e.target.id === 'quickChat') {e.preventDefault(); let q = e.target.querySelector('input').value; go('chat'); ask(q)}
+      if (e.target.id === 'isbnForm') {e.preventDefault(); lookupISBN($('#isbn').value)}
+      if (e.target.id === 'chatForm') {e.preventDefault(); let i = $('#chatInput'); ask(i.value); i.value = ''}
+      if (e.target.id === 'searchForm') {e.preventDefault(); let q = $('#query').value.trim(); if (!q) return; let box = $('#exploreResults'); box.innerHTML = '<div class="panel empty">Searching catalogs…</div>'; try {remote = await searchCatalog(q); box.innerHTML = resultList(remote, 'remote')} catch {box.innerHTML = '<div class="panel empty">Catalog sources could not be reached. Check your connection and try again.</div>'} }
+    });
+    document.addEventListener('change', async e => {if (e.target.id !== 'photo' || !e.target.files[0]) return; let u = URL.createObjectURL(e.target.files[0]), s = $('#cameraStatus'); s.textContent = 'Reading barcode…'; try {let val = await decodeImage(u); if (!/^(\d{13}|\d{9}[\dXx])$/.test(val)) throw Error(); $('#isbn').value = val; s.textContent = 'ISBN detected: ' + val; lookupISBN(val)} catch {s.textContent = 'No ISBN barcode detected. Try a clearer image or enter the ISBN.'} finally {URL.revokeObjectURL(u); e.target.value = ''} });
+    document.addEventListener('change', async e => {
+      if (e.target.id !== 'coverPhoto' || !e.target.files[0]) return;
+      let file = e.target.files[0], s = $('#ocrStatus'), worker;
+      s.textContent = 'Loading text recognition…';
+      try {
+        if (!window.Tesseract) await new Promise((resolve, reject) => {let script = document.createElement('script'); script.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js'; script.onload = resolve; script.onerror = reject; document.head.appendChild(script)});
+        worker = await Tesseract.createWorker('eng'); s.textContent = 'Reading cover text…';
+        let {data} = await worker.recognize(file); let lines = data.text.split('\n').map(x => x.trim()).filter(x => x.length > 2); let q = lines.slice(0, 3).join(' ').slice(0, 120);
+        if (!q) throw Error(); s.textContent = 'Recognized text: ' + q + ' · Searching catalogs…';
+        lookup = await searchCatalog(q); if ($('#lookupResults')) {$('#lookupResults').innerHTML = resultList(lookup, 'lookup'); s.textContent = 'Recognized text: ' + q + ' · Review the matches above.'}
+      } catch {s.textContent = 'Cover recognition could not complete. Try a clearer image, barcode or ISBN.'}
+      finally {if (worker) await worker.terminate(); e.target.value = ''}
+    });
+    document.addEventListener('keydown', e => {if (e.key === 'Escape') {closeDialog(); $('#sidebar').classList.remove('open')} });
+    document.addEventListener('keydown', e => {
+      if (e.target.id === 'chatInput' && e.key === 'Enter' && !e.shiftKey && !e.isComposing) {e.preventDefault(); $('#chatForm').requestSubmit()}
+    });
+    window.addEventListener('hashchange', () => {let p = location.hash.slice(1); if (labels[p] && p !== page) go(p)});
+    window.addEventListener('pagehide', stopCamera);
+    count(); go(labels[location.hash.slice(1)] ? location.hash.slice(1) : 'overview');
+  </script>
+</body>
+
+</html>
